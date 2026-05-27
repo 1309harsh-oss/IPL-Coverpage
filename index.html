@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IPL Analytics Dashboard - Cover Page</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background:#030712;
+      font-family:'Rajdhani',sans-serif;
+      position:relative;
+      color:white;
+    }
+
+    /* Animated Background */
+    .bg{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:
+      radial-gradient(circle at top left, rgba(0,201,255,.15), transparent 35%),
+      radial-gradient(circle at bottom right, rgba(255,179,0,.18), transparent 35%),
+      linear-gradient(135deg,#020617,#0f172a,#020617);
+      z-index:-5;
+    }
+
+    /* Floating particles */
+    .particles span{
+      position:absolute;
+      width:4px;
+      height:4px;
+      background:#00c9ff;
+      border-radius:50%;
+      animation: float 8s linear infinite;
+      opacity:.6;
+    }
+
+    .particles span:nth-child(1){left:10%; top:80%; animation-delay:0s;}
+    .particles span:nth-child(2){left:20%; top:60%; animation-delay:1s;}
+    .particles span:nth-child(3){left:40%; top:90%; animation-delay:2s;}
+    .particles span:nth-child(4){left:70%; top:70%; animation-delay:3s;}
+    .particles span:nth-child(5){left:85%; top:85%; animation-delay:4s;}
+    .particles span:nth-child(6){left:55%; top:50%; animation-delay:5s;}
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) scale(1);
+        opacity:0;
+      }
+      50%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-300px) scale(1.8);
+        opacity:0;
+      }
+    }
+
+    /* Stadium Glow */
+    .stadium-light{
+      position:absolute;
+      width:1200px;
+      height:1200px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(0,201,255,.15), transparent 70%);
+      top:-40%;
+      left:50%;
+      transform:translateX(-50%);
+      animation:pulse 4s infinite alternate;
+    }
+
+    @keyframes pulse{
+      from{
+        transform:translateX(-50%) scale(1);
+      }
+      to{
+        transform:translateX(-50%) scale(1.08);
+      }
+    }
+
+    /* Main Container */
+    .container{
+      width:100%;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* Trophy */
+    .trophy{
+      font-size:90px;
+      animation: trophyFloat 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px gold);
+      margin-bottom:20px;
+    }
+
+    @keyframes trophyFloat{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+    }
+
+    /* Main Title */
+    .title{
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(3rem,9vw,7rem);
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:8px;
+      background:linear-gradient(90deg,#FFD700,#ffffff,#00c9ff);
+      background-clip:text;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px rgba(255,215,0,.3);
+      }
+      to{
+        text-shadow:0 0 25px rgba(0,201,255,.6);
+      }
+    }
+
+    .subtitle{
+      font-size:1.4rem;
+      margin-top:20px;
+      letter-spacing:4px;
+      color:#94a3b8;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    .season{
+      margin-top:10px;
+      color:#00c9ff;
+      font-size:1.1rem;
+      letter-spacing:3px;
+    }
+
+    /* Stats Cards */
+    .stats{
+      margin-top:60px;
+      display:flex;
+      gap:25px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .card{
+      width:200px;
+      padding:25px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:20px;
+      backdrop-filter:blur(10px);
+      transition:.4s;
+      animation: cardFloat 5s infinite ease-in-out;
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.05);
+      border-color:#00c9ff;
+      box-shadow:0 0 20px rgba(0,201,255,.4);
+    }
+
+    .card h2{
+      color:#FFD700;
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      letter-spacing:1px;
+    }
+
+    @keyframes cardFloat{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-8px);
+      }
+    }
+
+    /* Footer */
+    .footer{
+      position:absolute;
+      bottom:30px;
+      text-align:center;
+    }
+
+    .footer h3{
+      font-size:1rem;
+      letter-spacing:5px;
+      color:#64748b;
+    }
+
+    .footer h1{
+      margin-top:10px;
+      font-size:2.2rem;
+      color:#FFD700;
+      letter-spacing:4px;
+    }
+
+    /* Entry Animation */
+    .container > *{
+      opacity:0;
+      transform:translateY(30px);
+      animation: slideUp 1s forwards;
+    }
+
+    .trophy{animation-delay:.2s;}
+    .title{animation-delay:.5s;}
+    .subtitle{animation-delay:.8s;}
+    .season{animation-delay:1s;}
+    .stats{animation-delay:1.2s;}
+    .footer{animation-delay:1.5s;}
+
+    @keyframes slideUp{
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:768px){
+      .stats{
+        gap:15px;
+      }
+
+      .card{
+        width:160px;
+        padding:18px;
+      }
+
+      .subtitle{
+        font-size:1rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="bg"></div>
+  <div class="stadium-light"></div>
+
+  <!-- Particles -->
+  <div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <div class="trophy">🏆</div>
+
+    <h1 class="title">IPL Analytics</h1>
+
+    <div class="subtitle">
+      INTELLIGENCE DASHBOARD
+    </div>
+
+    <div class="season">
+      DATA-DRIVEN INSIGHTS FROM IPL SEASONS 2007 – 2026
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+
+      <div class="card">
+        <h2>1218+</h2>
+        <p>IPL Matches Analyzed</p>
+      </div>
+
+      <div class="card">
+        <h2>289K+</h2>
+        <p>Ball-by-Ball Deliveries</p>
+      </div>
+
+      <div class="card">
+        <h2>19</h2>
+        <p>Seasons Covered</p>
+      </div>
+
+      <div class="card">
+        <h2>50.5%</h2>
+        <p>Toss Win Impact</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <h3>PREPARED BY</h3>
+    <h1>HARSH THAKUR</h1>
+  </div>
+
+</body>
+</html>
